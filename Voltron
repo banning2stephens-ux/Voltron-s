@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VoltRon — Sur-Ron Parts & Upgrades</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="img/favicon.png" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#">VoltRon</a>
+      <nav class="main-nav">
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <input id="search" class="search" placeholder="Search parts..." />
+        <button id="cart-btn" class="cart-btn">Cart (<span id="cart-count">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <h1>VoltRon</h1>
+        <p>Premium Sur-Ron parts, upgrades & performance tuning — engineered for off-road power.</p>
+        <a href="#shop" class="btn primary">Shop Sur-Ron Parts</a>
+      </div>
+    </section>
+
+    <section id="shop" class="container shop-section">
+      <div class="shop-header">
+        <h2>Shop Parts</h2>
+        <div class="filters">
+          <select id="category-filter">
+            <option value="all">All categories</option>
+            <option value="battery">Batteries</option>
+            <option value="motor">Motors / Controllers</option>
+            <option value="controls">Controls / Throttle</option>
+            <option value="chassis">Chassis / Hardware</option>
+          </select>
+          <select id="sort">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price — Low to High</option>
+            <option value="price-desc">Price — High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="product-grid" class="product-grid"></div>
+
+      <template id="product-card">
+        <article class="product-card">
+          <img class="product-img" alt="" />
+          <div class="product-body">
+            <h3 class="product-title"></h3>
+            <p class="product-desc"></p>
+            <div class="product-meta">
+              <span class="price"></span>
+              <button class="btn add-cart">Add to cart</button>
+            </div>
+          </div>
+        </article>
+      </template>
+    </section>
+
+    <section id="about" class="container about-section">
+      <h2>About VoltRon</h2>
+      <p>VoltRon specializes in high-quality parts and upgrades for Sur-Ron riders: batteries, controllers, performance motors, and rugged replacement parts — backed by product knowledge and real off-road experience.</p>
+    </section>
+
+    <section id="contact" class="container contact-section">
+      <h2>Contact</h2>
+      <form id="contact-form" class="contact-form">
+        <label>
+          Name
+          <input name="name" required />
+        </label>
+        <label>
+          Email
+          <input name="email" type="email" required />
+        </label>
+        <label>
+          Message
+          <textarea name="message" rows="4" required></textarea>
+        </label>
+        <button class="btn primary" type="submit">Send Message</button>
+        <p class="form-note">This site demo doesn't send messages — copy the data to your email or connect a backend.</p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-left">© <span id="year"></span> VoltRon — Sur-Ron parts & upgrades</div>
+      <div class="footer-right">Built for riders • <a href="#contact">Contact us</a></div>
+    </div>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="cart-modal hidden">
+    <div class="cart-panel">
+      <button id="close-cart" class="close">&times;</button>
+      <h3>Your Cart</h3>
+      <div id="cart-items"></div>
+      <div class="cart-total">
+        <strong>Total:</strong> $<span id="cart-total">0.00</span>
+      </div>
+      <div class="cart-actions">
+        <button id="clear-cart" class="btn">Clear</button>
+        <button id="checkout" class="btn primary">Checkout (mock)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
